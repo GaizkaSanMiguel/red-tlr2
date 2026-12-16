@@ -1,0 +1,106 @@
+{
+ "ejemplo": false,
+ "preguntas": [
+  {
+   "id": "P1",
+   "pregunta": "¿Está IL10 dentro de la red?",
+   "grafo": "Sí. IL10 está en la red y tiene 11 conexiones directas. No está unida directamente a TLR2: el camino más corto tiene 2 pasos.",
+   "hipotesis": "Estar en la red no demuestra que TLR2 controle a IL10. Solo indica que hay asociaciones registradas que las conectan.",
+   "accion": {
+    "tipo": "foco",
+    "proteina": "IL10",
+    "texto": "Ver IL10 en la red"
+   }
+  },
+  {
+   "id": "P2",
+   "pregunta": "¿Qué relación hay entre TLR2, NFKB1 e IL10?",
+   "grafo": "El camino más fiable entre TLR2 e IL10 es TLR2 → MYD88 → TRAF6 → TNF → RELA → NFKB1 → IL6 → IL10. Su fiabilidad conjunta es 0,80 y pasa por NFKB1.",
+   "hipotesis": "El camino une asociaciones sin dirección. Que la señal lo recorra de verdad es una hipótesis biológica que habría que respaldar paso a paso.",
+   "accion": {
+    "tipo": "camino",
+    "pasos": [
+     "TLR2",
+     "MYD88",
+     "TRAF6",
+     "TNF",
+     "RELA",
+     "NFKB1",
+     "IL6",
+     "IL10"
+    ],
+    "texto": "Dibujar el camino"
+   }
+  },
+  {
+   "id": "P3",
+   "pregunta": "Si elimino NFKB1, ¿qué efectos espero?",
+   "grafo": "NFKB1 pierde sus 24 conexiones directas, pero quitarla no desconecta ninguna proteína: las demás siguen unidas a TLR2 por otros caminos.",
+   "hipotesis": "Que la red siga conectada no significa que la célula funcione igual. El grafo no mide cuánta señal se pierde.",
+   "accion": {
+    "tipo": "foco",
+    "proteina": "NFKB1",
+    "texto": "Ver NFKB1 en la red"
+   }
+  },
+  {
+   "id": "P4",
+   "pregunta": "¿Qué proteínas son más peligrosas de eliminar?",
+   "grafo": "Por número de conexiones, la primera es TLR2, con 42. Es un resultado provisional: falta contrastarlo con otras centralidades.",
+   "hipotesis": "TLR2 parte con ventaja, porque la red se construyó a su alrededor. Además, las proteínas más estudiadas acumulan más conexiones registradas.",
+   "ranking": [
+    {
+     "proteina": "TLR2",
+     "valor": 42
+    },
+    {
+     "proteina": "TLR4",
+     "valor": 29
+    },
+    {
+     "proteina": "TRAF6",
+     "valor": 29
+    },
+    {
+     "proteina": "RELA",
+     "valor": 26
+    },
+    {
+     "proteina": "EGFR",
+     "valor": 25
+    },
+    {
+     "proteina": "NFKB1",
+     "valor": 24
+    },
+    {
+     "proteina": "MYD88",
+     "valor": 22
+    },
+    {
+     "proteina": "HSP90AA1",
+     "valor": 21
+    },
+    {
+     "proteina": "IL1B",
+     "valor": 21
+    },
+    {
+     "proteina": "IRAK1",
+     "valor": 21
+    }
+   ]
+  },
+  {
+   "id": "P5",
+   "pregunta": "Si una proteína nueva interacciona con IL10, ¿con qué más interaccionará?",
+   "grafo": "Pendiente: el equipo todavía no tiene los resultados del modelo de predicción.",
+   "hipotesis": "Cualquier candidata será una predicción que habrá que comprobar en el laboratorio.",
+   "accion": {
+    "tipo": "ir",
+    "destino": "#prediccion",
+    "texto": "Ir a la predicción"
+   }
+  }
+ ]
+}

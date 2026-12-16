@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La red de TLR2</title>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="98 proteínas alrededor de TLR2, en seis piezas interactivas. Equipo Azul Oscuro para ProtoQSAR.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2388d4e2'/%3E%3Cpath d='M9 11l8 5 6-6M17 16l-3 8' stroke='%23052b38' stroke-width='2' fill='none'/%3E%3Cg fill='%23052b38'%3E%3Ccircle cx='9' cy='11' r='3'/%3E%3Ccircle cx='17' cy='16' r='4'/%3E%3Ccircle cx='23' cy='10' r='2.5'/%3E%3Ccircle cx='14' cy='24' r='2.5'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/estilos.css?v=43">
+</head>
+<body>
+<p id="aviso" class="aviso" role="alert" hidden></p>
+<p id="cargando" role="status"><span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5"/><g><path d="M9 11l8 5 6-6M17 16l-3 8"/><circle cx="9" cy="11" r="2.6"/><circle cx="17" cy="16" r="3.6"/><circle cx="23" cy="10" r="2.2"/><circle cx="14" cy="24" r="2.2"/></g></svg></span>Cargando la red</p>
+
+<!-- Siempre a mano: logo (al inicio), vista global y menú -->
+<div id="arriba"><a class="logo" id="logo" href="#/" aria-label="Ir al inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5"/><g><path d="M9 11l8 5 6-6M17 16l-3 8"/><circle cx="9" cy="11" r="2.6"/><circle cx="17" cy="16" r="3.6"/><circle cx="23" cy="10" r="2.2"/><circle cx="14" cy="24" r="2.2"/></g></svg><b id="frase" aria-hidden="true">La red de TLR2</b></a><span id="donde"></span></div>
+<nav id="pestanas" aria-label="Apartados"><a href="#/">Inicio</a><a href="#/red">La red</a><a href="#/camino">El camino</a><a href="#/sin-nfkb1">Sin NFKB1</a><a href="#/fuentes">Las fuentes</a><a href="#/nueva">Predicción</a><a href="#/protoqsar">ProtoQSAR</a></nav>
+<div id="barra">
+  <a id="cerrar" href="#/" aria-label="Cerrar y volver al inicio" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Cerrar</span></a>
+  <a id="ir-mapa" href="#/mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span>Vista global</span></a>
+  <button type="button" id="abrir-menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg><span>Menú</span></button>
+</div>
+<nav id="hilo" aria-label="Secciones de esta página"><i id="recorrido"></i><i id="cuenta-hilo"></i></nav>
+<dialog id="menu" aria-label="Menú">
+  <div class="menu-arriba"><a class="logo" href="#/" aria-label="Ir al inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5"/><g><path d="M9 11l8 5 6-6M17 16l-3 8"/><circle cx="9" cy="11" r="2.6"/><circle cx="17" cy="16" r="3.6"/><circle cx="23" cy="10" r="2.2"/><circle cx="14" cy="24" r="2.2"/></g></svg><b>La red de TLR2</b></a>
+    <button type="button" class="cerrar-dialogo" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Cerrar</span></button></div>
+  <ul class="indice">
+    <li class="rotulos" aria-hidden="true"><b>Apartado</b><span>Qué hay</span><div>Pregunta del cliente</div></li>
+    <li style="--c:#053a4c;--t:#fff;--i:0"><a class="ir" href="#/red">La red</a><span>Las 98 proteínas, una a una</span><div><a href="#/red/P1">¿Está IL10 en la red?</a><a href="#/red/P4">¿Cuáles son más peligrosas de eliminar?</a></div></li>
+    <li style="--c:#88d4e2;--t:#052b38;--i:1"><a class="ir" href="#/camino">De TLR2 a IL10</a><span>El camino, paso a paso</span><div><a href="#/camino/P2">¿Qué une a TLR2, NFKB1 e IL10?</a></div></li>
+    <li style="--c:#0078a8;--t:#fff;--i:2"><a class="ir" href="#/sin-nfkb1">Sin NFKB1</a><span>Quita proteínas y mira qué aguanta</span><div><a href="#/sin-nfkb1/P3">¿Qué pasa sin NFKB1?</a></div></li>
+    <li style="--c:#053a4c;--t:#fff;--i:3"><a class="ir" href="#/fuentes">Las fuentes</a><span>En qué coinciden STRING, BioGRID y SIGNOR</span><div></div></li>
+    <li style="--c:#5aa5c3;--t:#052b38;--i:4"><a class="ir" href="#/nueva">Una proteína nueva</a><span>La predicción, en marcha</span><div><a href="#/nueva/P5">¿Con qué más interaccionará?</a></div></li>
+    <li style="--c:#eaf6f9;--t:#052b38;--i:5"><a class="ir" href="#/protoqsar">protoqsar.com</a><span>La web del cliente, desde fuera</span><div></div></li>
+  </ul>
+  <p class="menu-abajo"><a href="#/">Inicio</a><a href="#/mapa">Vista global</a><a href="#equipo">Equipo</a><button type="button" id="abrir-ayuda">Ayuda</button></p>
+</dialog>
+
+<dialog id="ayuda" aria-label="Ayuda">
+  <div class="menu-arriba"><a class="logo" href="#/" aria-label="Ir al inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5"/><g><path d="M9 11l8 5 6-6M17 16l-3 8"/><circle cx="9" cy="11" r="2.6"/><circle cx="17" cy="16" r="3.6"/><circle cx="23" cy="10" r="2.2"/><circle cx="14" cy="24" r="2.2"/></g></svg><b>La red de TLR2</b></a>
+    <button type="button" class="cerrar-dialogo" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Cerrar</span></button></div>
+  <div class="ayuda"><section><h2>Cómo se usa</h2><dl><div><dt>Cambia de 3D a 2D</dt><dd>Con los botones 3D y 2D. En plano, cada franja es una zona de la célula. Acerca con + para leer todos los nombres.</dd></div><div><dt>Gira el globo</dt><dd>Arrástralo con el ratón o con el dedo. Con el teclado, flechas a los lados.</dd></div><div><dt>Pulsa una proteína</dt><dd>Se abre su ficha, con todas sus conexiones.</dd></div><div><dt>Busca por nombre</dt><dd>Escribe unas letras y elige de la lista. La tecla / lleva al buscador.</dd></div><div><dt>Pasa por los gráficos</dt><dd>El ratón enseña el dato exacto. Los puntos de la derecha llevan a cada sección.</dd></div></dl></section><section><h2>Qué significa</h2><dl><div><dt>Grafo</dt><dd>Un dibujo de puntos unidos por líneas. <a class="enlace" href="#/red/leer">Aprende a leerlo en un minuto</a>.</dd></div><div><dt>Conexión</dt><dd>Dos proteínas que alguna fuente relaciona. No dice cuál actúa sobre la otra.</dd></div><div><dt>Confianza</dt><dd>De 0 a 1, cuánto respaldo tiene una conexión. Es media desde 0,40, alta desde 0,70 y muy alta desde 0,90.</dd></div><div><dt>Fiabilidad de un camino</dt><dd>Las confianzas de sus pasos, multiplicadas entre sí. Baja con cada paso dudoso.</dd></div><div><dt>TLR2</dt><dd>Receptor de la membrana que detecta bacterias. Es el centro de esta red.</dd></div><div><dt>NFKB1</dt><dd>Factor de transcripción: activa genes desde el núcleo.</dd></div><div><dt>IL10</dt><dd>Citoquina que frena la inflamación.</dd></div><div><dt>Citoquina</dt><dd>Proteína con la que las células se envían mensajes.</dd></div><div><dt>Quinasa</dt><dd>Proteína que enciende o apaga otras añadiéndoles un fosfato.</dd></div><div><dt>Chaperona</dt><dd>Proteína que ayuda a otras a plegarse bien.</dd></div></dl></section></div>
+</dialog>
+
+<!-- Página principal: un globo fijo y las paradas que pasan por encima -->
+<div id="inicio">
+  <canvas id="globo-inicio" aria-hidden="true"></canvas>
+  <!-- Vista global: los apartados alrededor del globo -->
+  <nav id="mapa" aria-label="Todos los apartados" hidden>
+    <svg aria-hidden="true"></svg>
+    <a class="opcion" href="#/red" data-parada="1"><b data-cifra="proteinas">98</b>proteínas alrededor de TLR2</a>
+    <a class="opcion" href="#/camino" data-parada="2"><b data-cifra="pasos">7</b>pasos de TLR2 a IL10</a>
+    <a class="opcion" href="#/sin-nfkb1" data-parada="3"><b data-cifra="nfkb1">24</b>conexiones menos sin NFKB1</a>
+    <a class="opcion" href="#/fuentes" data-parada="4"><b data-cifra="acuerdos">122</b>acuerdos entre fuentes</a>
+    <a class="opcion" href="#/nueva" data-parada="5"><b>?</b>una proteína nueva</a>
+    <a class="opcion" href="#/protoqsar" data-parada="6"><b>.com</b>protoqsar.com, desde fuera</a>
+  </nav>
+
+  <main>
+    <section class="parada portada" id="portada"><div class="bloque">
+      <h1>Una bacteria, un receptor y <span data-cifra="proteinas">98</span> proteínas</h1>
+      <p>TLR2 detecta bacterias y pone en marcha la inflamación. Este globo es la célula, con todo lo que la rodea.</p>
+      <a class="entrar borde" href="#/mapa">Vista global</a>
+    </div><a class="invita" href="#p-red"><svg viewBox="0 0 28 44" aria-hidden="true"><rect x="2" y="2" width="24" height="40" rx="12"/><circle cx="14" cy="12" r="3"/></svg><span>Desliza hacia abajo<b>La red se abre a cada paso</b></span></a></section>
+    <section class="parada izquierda" id="p-red"><div class="bloque">
+      <h2><span data-cifra="proteinas">98</span> proteínas alrededor de TLR2</h2>
+      <p>Cada punto está donde trabaja: el núcleo en el centro, la membrana en la superficie y, en órbita, lo que está fuera de la célula.</p>
+      <a class="entrar" href="#/red" data-pieza="red">Explorar la red</a>
+    </div></section>
+    <section class="parada derecha" id="p-camino"><div class="bloque">
+      <h2>De TLR2 a IL10</h2>
+      <p>El camino más fiable tiene <span data-cifra="pasos">7</span> pasos. Que dos proteínas estén conectadas no significa que una actúe sobre la otra.</p>
+      <a class="entrar" href="#/camino" data-pieza="camino">Seguir el camino</a>
+    </div></section>
+    <section class="parada izquierda" id="p-sin-nfkb1"><div class="bloque">
+      <h2>¿Y si quitamos NFKB1?</h2>
+      <p>Se pierden <span data-cifra="nfkb1">24</span> conexiones, pero la red aguanta: hay otros caminos.</p>
+      <a class="entrar" href="#/sin-nfkb1" data-pieza="sin-nfkb1">Quitar proteínas</a>
+    </div></section>
+    <section class="parada derecha" id="p-fuentes"><div class="bloque">
+      <h2>Tres fuentes, <span data-cifra="acuerdos">122</span> acuerdos</h2>
+      <p>Solo las líneas claras aparecen en dos o más bases de datos. Que falte una conexión no significa que no exista.</p>
+      <a class="entrar" href="#/fuentes" data-pieza="fuentes">Comparar las fuentes</a>
+    </div></section>
+    <section class="parada izquierda" id="p-nueva"><div class="bloque">
+      <h2>Una proteína nueva</h2>
+      <p>Solo sabemos que interacciona con IL10. ¿Con qué más?</p>
+      <a class="entrar" href="#/nueva" data-pieza="nueva">Ver la pregunta</a>
+      <small>Faltan los resultados del modelo</small>
+    </div></section>
+    <section class="parada derecha" id="p-protoqsar"><div class="bloque">
+      <h2>protoqsar.com, vista desde fuera</h2>
+      <p>Cómo se usa la web, cómo se compara con otras y qué conviene mejorar.</p>
+      <a class="entrar" href="#/protoqsar" data-pieza="protoqsar">Ver qué incluirá</a>
+      <small>Falta el análisis</small>
+    </div></section>
+  </main>
+
+  <footer id="equipo" class="parada izquierda"><div class="bloque">
+    <h2>Azul Oscuro, para ProtoQSAR</h2>
+    <p>Reto 10. Business Data Analytics, 3.º curso, Mondragon Unibertsitatea, 2026-27.</p>
+    <p>Datos de STRING 12.5 y UniProt (31/10/2026), SIGNOR (28/9/2026), BioGRID y Human Protein Atlas (8/9/2026).</p>
+  </div></footer>
+</div>
+
+<!-- Apartados: solo se ve uno cada vez (ver main.js). Las franjas de debajo se animan al deslizar. -->
+<article id="v-red" class="abierta" hidden>
+  <header class="cabecera"><span>La red</span></header>
+  <div class="escena">
+    <canvas class="lienzo" id="lienzo-red" role="img" aria-label="Red de proteínas en forma de globo. El buscador da la misma información en texto."></canvas>
+    <div class="titular" id="titular-red">
+      <h1 tabindex="-1"><span data-cifra="proteinas">98</span> proteínas alrededor de TLR2</h1>
+      <p>Cada punto es una proteína y cada línea, una conexión. El color dice de qué tipo es. <a class="enlace" href="#/red/leer">Cómo se lee</a></p>
+      <p id="susurro"></p>
+      <dl class="cifras"><div><dt>conexiones</dt><dd data-cifra="conexiones" id="n-visibles">499</dd></div><div><dt>llegan a TLR2</dt><dd data-cifra="tlr2">42</dd></div></dl>
+    </div>
+    <aside id="ficha" class="ficha" tabindex="-1" aria-live="polite" hidden></aside>
+    <div class="mandos">
+      <div class="mando"><label for="buscar">Busca una proteína</label>
+        <input class="form-control" id="buscar" placeholder="Ej.: IL10" autocomplete="off"></div>
+      <div class="mando"><label for="confianza">Confianza mínima: <output id="confianza-valor">todas</output></label>
+        <button type="button" class="ayudita" aria-label="Qué es la confianza: de 0 a 1, cuánto respaldo tiene una conexión. Desde 0,70 es alta." data-titulo="Qué es la confianza" data-texto="De 0 a 1, cuánto respaldo tiene una conexión. Desde 0,70 es alta.">?</button>
+        <svg id="tramos" aria-hidden="true"></svg><input class="deslizador" type="range" id="confianza" min="0" max="0.95" step="0.05" value="0"></div>
+      <div id="tipos" class="tipos" role="group" aria-label="Resaltar un tipo de proteína"></div>
+    </div>
+  </div>
+  <section class="franja blanca" id="leer-grafo"><h2>Cómo se lee un grafo</h2>
+    <p>Seis palabras bastan para entender esta web. Pulsa cada una y míralas en ocho proteínas de la red.</p>
+    <div class="row gy-5 align-items-center mt-3">
+      <div class="col-lg-6"><div class="conceptos" role="group" aria-label="Palabras de un grafo"></div></div>
+      <div class="col-lg-6 dibujo"><svg data-grafico="conceptos"></svg></div>
+    </div>
+    <p class="nota">En un grafo, la distancia entre dos puntos depende del dibujo. Solo cuentan las líneas.</p></section>
+  <section data-lectura="zonas" class="franja clara"><div class="row gy-5 align-items-center">
+    <div class="col-lg-5"><h2>Casi la mitad trabaja en la membrana</h2><p>Cada punto es una proteína, con el color de su tipo. Pulsa una para verla en el globo.</p></div>
+    <div class="col-lg-7"><svg data-grafico="zonas"></svg></div>
+  </div></section>
+  <section data-lectura="vecinas" class="franja azul"><div class="row gy-5 align-items-center">
+    <div class="col-lg-6" data-pregunta="P1"></div>
+    <div class="col-lg-6"><svg data-grafico="vecinas"></svg></div>
+  </div></section>
+  <section data-lectura="conexiones" class="franja oscura"><div class="row gy-5">
+    <div class="col-lg-5" data-pregunta="P4"></div>
+    <div class="col-lg-7"><svg data-grafico="conexiones"></svg></div>
+  </div></section>
+  <section data-lectura="confianza" class="franja blanca"><h2><span data-cifra="altas">309</span> de <span data-cifra="conexiones">499</span> conexiones son de confianza alta</h2>
+    <p>La confianza dice cuánto respaldo tiene una conexión. No mide su fuerza ni quién actúa sobre quién.</p>
+    <svg data-grafico="confianza"></svg></section>
+  <a class="siguiente" style="--color:#88d4e2;--texto:#052b38" href="#/camino"><span>Siguiente</span>De TLR2 a IL10</a>
+</article>
+
+<article id="v-camino" class="abierta" hidden>
+  <header class="cabecera"><span>El camino</span></header>
+  <div class="escena">
+    <canvas class="lienzo" id="lienzo-globo-camino" role="img" aria-label="El camino elegido, entero, del origen al destino. La tabla de abajo da la misma información."></canvas>
+    <div class="titular">
+      <h1 tabindex="-1" id="titulo-camino">De TLR2 a IL10</h1>
+      <p id="tramo" class="tramo"></p>
+      <ol id="cadena" aria-label="Proteínas del camino, en orden"></ol>
+      <p id="paso"></p>
+    </div>
+    <div class="mandos rutas">
+      <div class="pareja" role="group" aria-label="Elige dos proteínas">
+        <div><label for="desde">Desde</label><input class="form-control" id="desde" value="TLR2"></div>
+        <button type="button" id="cambiar" aria-label="Intercambiar las dos proteínas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg></button>
+        <div><label for="hasta">Hasta</label><input class="form-control" id="hasta" value="IL10"></div>
+      </div>
+      <div id="aviso-camino" role="alert" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h5M16 12h5M10 8l4 8M14 8l-4 8"/></svg><div><b id="aviso-titulo"></b><p id="aviso-texto"></p><button type="button" id="volver-ejemplo">Volver a TLR2 e IL10</button></div></div>
+      <p class="rotulo"><span>Sus caminos. <button type="button" id="ver-conocida">Ver la ruta conocida a TNF</button></span><span aria-hidden="true">Fiabilidad</span></p>
+      <div id="elegir-camino" role="group" aria-label="Elegir camino"></div>
+    </div>
+  </div>
+  <section data-lectura="celula" class="franja clara"><h2>Dónde trabaja cada proteína del camino</h2>
+    <p>Los números siguen el orden del camino. Las líneas son conexiones de la red, no un viaje: la señal no sale de la célula para volver a entrar.</p>
+    <div class="rutas-mini" role="group" aria-label="Elegir camino"></div>
+    <p class="falta-camino">Sin camino entre esas dos proteínas no hay nada que dibujar aquí. Elige otras dos arriba.</p>
+    <svg data-grafico="celula" id="lienzo-camino"></svg>
+    <ul class="claves"><li><i class="lleno"></i>sitio principal, con una regla provisional</li><li><i class="hueco"></i>otros sitios, según UniProt</li><li><i class="gruesa"></i>más gruesa, más fuentes</li><li><i class="puntos"></i>solo en el fichero del cliente</li></ul></section>
+  <section class="franja azul"><div data-pregunta="P2"></div></section>
+  <section class="franja blanca"><h2>Qué apoya cada paso</h2>
+    <p>La fiabilidad del camino se calcula multiplicando la confianza de todos sus pasos. Uno solo flojo basta para hundirla.</p>
+    <div class="rutas-mini" role="group" aria-label="Elegir camino"></div>
+    <p class="falta-camino">Sin camino entre esas dos proteínas no hay nada que dibujar aquí. Elige otras dos arriba.</p>
+    <dl class="cifras" id="resumen-camino"></dl>
+    <table id="tabla-pasos">
+      <thead><tr><th scope="col">Paso</th><th scope="col">Confianza</th><th scope="col">STRING</th><th scope="col">BioGRID</th><th scope="col">SIGNOR</th><th scope="col">Fiabilidad que queda</th></tr></thead><tbody></tbody></table>
+    <p class="nota">Son caminos dentro de la red, no rutas biológicas demostradas. Las rutas de señalización definitivas dependen de las reglas que fije el equipo.</p></section>
+  <a class="siguiente" style="--color:#0078a8;--texto:#fff" href="#/sin-nfkb1"><span>Siguiente</span>¿Y si quitamos NFKB1?</a>
+</article>
+
+<article id="v-sin-nfkb1" class="abierta" hidden>
+  <header class="cabecera"><span>Sin NFKB1</span></header>
+  <div class="escena">
+    <canvas class="lienzo" id="lienzo-quitar" role="img" aria-label="La red en forma de globo, con las proteínas quitadas y las que se quedan desconectadas."></canvas>
+    <div class="titular">
+      <h1 tabindex="-1">¿Y si quitamos NFKB1?</h1>
+      <p id="cuenta" aria-live="polite"></p>
+      <dl class="cifras"><div><dt>conexiones perdidas</dt><dd id="n-perdidas">0</dd></div><div><dt>sin camino hasta TLR2</dt><dd id="n-sueltas">0</dd></div></dl>
+    </div>
+    <div class="mandos">
+      <div class="botones" id="quitadas" role="group" aria-label="Proteínas quitadas"></div>
+      <div class="botones">
+        <button type="button" class="boton" id="quitar-nfkb1">Quitar NFKB1</button>
+        <button type="button" class="boton" id="quitar-mayor">Quitar la más conectada</button>
+        <button type="button" class="boton" id="devolver">Devolver todas</button>
+      </div>
+      <div class="mando"><label for="quitar-otra">O quita la que quieras</label>
+        <input class="form-control" id="quitar-otra" placeholder="Ej.: EGFR" autocomplete="off"></div>
+    </div>
+  </div>
+  <section class="franja clara"><div data-pregunta="P3"></div></section>
+  <section data-lectura="caida" class="franja oscura"><div class="row gy-5 align-items-center">
+    <div class="col-lg-5"><h2>¿Cuánto aguanta la red?</h2><p>Quitamos una a una las más conectadas, sin tocar TLR2, y contamos cuántas siguen teniendo camino hasta ella.</p></div>
+    <div class="col-lg-7"><svg data-grafico="caida"></svg></div>
+  </div></section>
+  <section data-lectura="golpe" class="franja cielo"><div class="row gy-5 align-items-center">
+    <div class="col-lg-5"><h2>Tener muchas conexiones no es lo mismo que ser imprescindible</h2><p>Cada punto es una proteína que quitamos a solas.</p>
+      <p class="nota">APOC3 y APOH solo están conectadas entre sí: nunca tienen camino y no se cuentan.</p></div>
+    <div class="col-lg-7"><svg data-grafico="golpe"></svg></div>
+  </div></section>
+  <a class="siguiente" style="--color:#053a4c;--texto:#fff" href="#/fuentes"><span>Siguiente</span>Tres fuentes, <b data-cifra="acuerdos">122</b> acuerdos</a>
+</article>
+
+<article id="v-fuentes" class="abierta" hidden>
+  <header class="cabecera"><span>Las fuentes</span></header>
+  <div class="escena">
+    <canvas class="lienzo" id="lienzo-globo-fuentes" role="img" aria-label="Conexiones de la combinación de fuentes elegida, en el globo."></canvas>
+    <div class="titular">
+      <h1 tabindex="-1">Tres fuentes, <span data-cifra="acuerdos">122</span> acuerdos</h1>
+      <p id="resumen-fuentes"></p>
+    </div>
+    <svg id="lienzo-fuentes" role="group"></svg>
+  </div>
+  <section data-lectura="combinaciones" class="franja clara"><h2><span data-cifra="unafuente">377</span> de <span data-cifra="conexiones">499</span> conexiones constan en un solo sitio</h2>
+    <p>El gráfico de arriba compara quién recoge cada conexión.</p></section>
+  <section class="franja azul"><h2>Cada base entiende «interaccionar» a su manera</h2>
+    <div class="row gy-4 fuentes">
+      <div class="col-md-4"><h3>STRING</h3><p>Una fila son dos proteínas asociadas.</p><p>No dice si llegan a tocarse.</p></div>
+      <div class="col-md-4"><h3>BioGRID</h3><p>Una fila es un experimento publicado.</p><p>No dice cuál actúa sobre la otra.</p></div>
+      <div class="col-md-4"><h3>SIGNOR</h3><p>Una fila es una flecha: A activa o inhibe a B.</p><p>No dice nada de TLR2, que no aparece.</p></div>
+    </div></section>
+  <section data-lectura="tamanos" class="franja oscura"><h2>El fichero del cliente es ese punto blanco</h2>
+    <p>STRING, BioGRID y SIGNOR miran toda la biología humana. El cliente, solo lo que rodea a TLR2.</p>
+    <svg data-grafico="tamanos"></svg></section>
+  <a class="siguiente" style="--color:#5aa5c3;--texto:#052b38" href="#/nueva"><span>Siguiente</span>Una proteína nueva</a>
+</article>
+
+<article id="v-nueva" class="abierta" hidden>
+  <header class="cabecera"><span>La predicción</span></header>
+  <div class="escena">
+    <canvas class="lienzo" id="lienzo-nueva" role="img" aria-label="La proteína nueva, unida solo a IL10, y las proteínas conectadas con IL10."></canvas>
+    <div class="titular">
+      <h1 tabindex="-1">Una proteína nueva</h1>
+      <p>Solo sabemos que interacciona con IL10. Las más grandes son las que ya se conectan con IL10: el punto de partida, todavía no una predicción.</p>
+      <dl class="cifras"><div><dt>ya conectadas con IL10</dt><dd data-cifra="il10">11</dd></div></dl>
+    </div>
+  </div>
+  <section data-lectura="vecinas" class="franja oscura"><div class="row gy-5 align-items-center">
+    <div class="col-lg-6" data-pregunta="P5"></div>
+    <div class="col-lg-6"><svg data-grafico="vecinas"></svg></div>
+  </div></section>
+  <section class="franja clara"><h2>Qué aparecerá aquí</h2>
+    <ul class="lista"><li>Las proteínas candidatas, ordenadas por probabilidad.</li><li>Las tres interacciones recomendadas.</li><li>La comparación del modelo con las líneas base.</li></ul></section>
+  <a class="siguiente" style="--color:#eaf6f9;--texto:#052b38" href="#/protoqsar"><span>Siguiente</span>protoqsar.com, vista desde fuera</a>
+</article>
+
+<article id="v-protoqsar" class="abierta" hidden>
+  <header class="cabecera"><span>El cliente digital</span></header>
+  <div class="escena">
+    <canvas class="lienzo" id="lienzo-protoqsar" role="img" aria-label="Los puntos de la red forman una ventana de navegador, seis ventanas y una matriz."></canvas>
+    <div class="titular">
+      <h1 tabindex="-1">protoqsar.com, vista desde fuera</h1>
+      <ul class="lista" id="formas"><li>Cómo se usa la web</li><li>Cómo se compara con otras cinco</li><li>Qué conviene mejorar primero</li></ul>
+      <p>El análisis está pendiente. Aquí no hay cifras hasta que el equipo las confirme.</p>
+    </div>
+  </div>
+  <section class="franja azul"><h2>A quién tiene que convencer</h2>
+    <div class="row gy-4 fuentes">
+      <div class="col-md-4"><h3>Quién</h3><p>Consultoras de toxicología, farmacéuticas, agroalimentarias y químicas.</p></div>
+      <div class="col-md-4"><h3>Qué busca</h3><p>Evaluaciones para cumplir la normativa, sobre todo REACH y también ICH M7.</p></div>
+      <div class="col-md-4"><h3>Qué debe hacer</h3><p>Usar ProtoPRED con tokens o dejar su contacto para un trabajo a medida.</p></div>
+    </div></section>
+  <a class="siguiente" style="--color:#053a4c;--texto:#fff" href="#/mapa"><span>Siguiente</span>Vista global</a>
+</article>
+
+<noscript><p class="aviso">Esta web necesita JavaScript para dibujar la red.</p></noscript>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="js/comun.js?v=43"></script>
+<script src="js/medicion.js?v=43"></script>
+<script src="js/detalles.js?v=43"></script>
+<script src="js/celula.js?v=43"></script>
+<script src="js/globo.js?v=43"></script>
+<script src="js/graficos.js?v=43"></script>
+<script src="js/lectura.js?v=43"></script>
+<script src="js/portada.js?v=43"></script>
+<script src="js/red.js?v=43"></script>
+<script src="js/camino.js?v=43"></script>
+<script src="js/quitar.js?v=43"></script>
+<script src="js/fuentes.js?v=43"></script>
+<script src="js/pendientes.js?v=43"></script>
+<script src="js/main.js?v=43"></script>
+</body>
+</html>

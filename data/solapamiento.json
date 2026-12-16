@@ -1,0 +1,105 @@
+{
+ "ejemplo": false,
+ "fuentes": [
+  {
+   "fuente": "Cliente",
+   "proteinas": 90,
+   "aristas": 417
+  },
+  {
+   "fuente": "STRING",
+   "proteinas": 15986,
+   "aristas": 196562
+  },
+  {
+   "fuente": "BioGRID",
+   "proteinas": 14346,
+   "aristas": 132630
+  },
+  {
+   "fuente": "SIGNOR",
+   "proteinas": 5368,
+   "aristas": 14592
+  }
+ ],
+ "aristas_compartidas": [
+  {
+   "a": "Cliente",
+   "b": "STRING",
+   "n": 267
+  },
+  {
+   "a": "Cliente",
+   "b": "BioGRID",
+   "n": 98
+  },
+  {
+   "a": "Cliente",
+   "b": "SIGNOR",
+   "n": 36
+  },
+  {
+   "a": "STRING",
+   "b": "BioGRID",
+   "n": 50936
+  },
+  {
+   "a": "STRING",
+   "b": "SIGNOR",
+   "n": 5661
+  },
+  {
+   "a": "BioGRID",
+   "b": "SIGNOR",
+   "n": 3582
+  }
+ ],
+ "combinaciones_tlr2": [
+  {
+   "fuentes": [
+    "STRING"
+   ],
+   "n": 187
+  },
+  {
+   "fuentes": [
+    "Solo cliente"
+   ],
+   "n": 149
+  },
+  {
+   "fuentes": [
+    "STRING",
+    "BioGRID"
+   ],
+   "n": 81
+  },
+  {
+   "fuentes": [
+    "BioGRID"
+   ],
+   "n": 27
+  },
+  {
+   "fuentes": [
+    "STRING",
+    "BioGRID",
+    "SIGNOR"
+   ],
+   "n": 24
+  },
+  {
+   "fuentes": [
+    "STRING",
+    "SIGNOR"
+   ],
+   "n": 17
+  },
+  {
+   "fuentes": [
+    "SIGNOR"
+   ],
+   "n": 14
+  }
+ ]
+}

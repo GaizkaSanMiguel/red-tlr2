@@ -1,0 +1,41 @@
+{
+ "ejemplo": false,
+ "rutas": [
+  {
+   "nombre": "El más fiable",
+   "pasos": [
+    "TLR2",
+    "MYD88",
+    "TRAF6",
+    "TNF",
+    "RELA",
+    "NFKB1",
+    "IL6",
+    "IL10"
+   ]
+  },
+  {
+   "nombre": "El más corto",
+   "pasos": [
+    "TLR2",
+    "EGFR",
+    "IL10"
+   ]
+  },
+  {
+   "nombre": "La ruta conocida, incompleta",
+   "pasos": [
+    "TLR2",
+    "TIRAP",
+    "MYD88",
+    "IRAK4",
+    "IRAK1",
+    "TRAF6",
+    "NFKB1",
+    "RELA",
+    "TNF"
+   ],
+   "nota": "Faltan MAP3K7, IKBKB y NFKBIA, que no están en la red."
+  }
+ ]
+}
